@@ -1,0 +1,576 @@
+{
+  "info": {
+    "name": "Sistema de Reservas de Restaurante",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "Mesas",
+      "item": [
+        {
+          "name": "Cadastrar mesa M01",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/mesas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "mesas"
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codigo\": \"M01\",\n  \"localizacao\": \"Varanda\",\n  \"capacidade\": 4,\n  \"taxaReservaPorPessoa\": 10.0\n}"
+            }
+          }
+        },
+        {
+          "name": "Cadastrar mesa M02",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/mesas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "mesas"
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codigo\": \"M02\",\n  \"localizacao\": \"Salao principal\",\n  \"capacidade\": 2,\n  \"taxaReservaPorPessoa\": 8.0\n}"
+            }
+          }
+        },
+        {
+          "name": "Listar mesas",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/mesas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "mesas"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Buscar mesa por ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/mesas/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "mesas",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Buscar por localizacao",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/mesas/busca?localizacao=varanda",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "mesas",
+                "busca"
+              ],
+              "query": [
+                {
+                  "key": "localizacao",
+                  "value": "varanda"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Buscar por capacidade minima",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/mesas/capacidade?minima=3",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "mesas",
+                "capacidade"
+              ],
+              "query": [
+                {
+                  "key": "minima",
+                  "value": "3"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Listar reservas da mesa",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/mesas/1/reservas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "mesas",
+                "1",
+                "reservas"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Atualizar mesa",
+          "request": {
+            "method": "PUT",
+            "url": {
+              "raw": "{{baseUrl}}/mesas/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "mesas",
+                "1"
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codigo\": \"M01\",\n  \"localizacao\": \"Varanda coberta\",\n  \"capacidade\": 4,\n  \"taxaReservaPorPessoa\": 12.0\n}"
+            }
+          }
+        },
+        {
+          "name": "Excluir mesa (sem reservas)",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{baseUrl}}/mesas/2",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "mesas",
+                "2"
+              ]
+            }
+          }
+        },
+        {
+          "name": "ERRO - codigo duplicado (400)",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/mesas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "mesas"
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codigo\": \"M01\",\n  \"localizacao\": \"Salao\",\n  \"capacidade\": 2,\n  \"taxaReservaPorPessoa\": 5\n}"
+            }
+          }
+        },
+        {
+          "name": "ERRO - validacao (400)",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/mesas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "mesas"
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codigo\": \"\",\n  \"localizacao\": \"\",\n  \"capacidade\": 0,\n  \"taxaReservaPorPessoa\": -1\n}"
+            }
+          }
+        },
+        {
+          "name": "ERRO - nao encontrada (404)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/mesas/999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "mesas",
+                "999"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Clientes",
+      "item": [
+        {
+          "name": "Cadastrar cliente",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/clientes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "clientes"
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Maria Souza\",\n  \"email\": \"maria@email.com\",\n  \"telefone\": \"11987654321\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Cadastrar cliente 2",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/clientes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "clientes"
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Joao Lima\",\n  \"email\": \"joao@email.com\",\n  \"telefone\": \"11912345678\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Listar clientes",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/clientes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "clientes"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Buscar cliente por ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/clientes/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "clientes",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Listar reservas do cliente",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/clientes/1/reservas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "clientes",
+                "1",
+                "reservas"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Atualizar cliente",
+          "request": {
+            "method": "PUT",
+            "url": {
+              "raw": "{{baseUrl}}/clientes/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "clientes",
+                "1"
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Maria Souza Silva\",\n  \"email\": \"maria@email.com\",\n  \"telefone\": \"11987654321\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Excluir cliente (sem historico)",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{baseUrl}}/clientes/2",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "clientes",
+                "2"
+              ]
+            }
+          }
+        },
+        {
+          "name": "ERRO - e-mail invalido (400)",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/clientes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "clientes"
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Ana\",\n  \"email\": \"ana-email\",\n  \"telefone\": \"123\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reservas",
+      "item": [
+        {
+          "name": "Registrar reserva",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/reservas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reservas"
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mesaId\": 1,\n  \"clienteId\": 1,\n  \"quantidadePessoas\": 3,\n  \"dataHoraInicio\": \"2027-12-10T20:00:00\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Listar reservas",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/reservas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reservas"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Buscar reserva por ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/reservas/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reservas",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "ERRO RN1 - mesa ja reservada (400)",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/reservas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reservas"
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mesaId\": 1,\n  \"clienteId\": 1,\n  \"quantidadePessoas\": 2,\n  \"dataHoraInicio\": \"2027-12-11T20:00:00\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Cancelar reserva",
+          "request": {
+            "method": "PATCH",
+            "url": {
+              "raw": "{{baseUrl}}/reservas/1/cancelamento",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reservas",
+                "1",
+                "cancelamento"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Finalizar reserva (apos o inicio)",
+          "request": {
+            "method": "PATCH",
+            "url": {
+              "raw": "{{baseUrl}}/reservas/1/finalizacao",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reservas",
+                "1",
+                "finalizacao"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Registrar nao comparecimento (RN4)",
+          "request": {
+            "method": "PATCH",
+            "url": {
+              "raw": "{{baseUrl}}/reservas/1/nao-comparecimento",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reservas",
+                "1",
+                "nao-comparecimento"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
